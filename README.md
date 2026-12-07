@@ -11,10 +11,11 @@ etapa de build nem dependências para instalar.
 ## Stack
 
 - HTML5 semântico
-- Tailwind CSS (via CDN, sem build)
-- CSS próprio em `style.css` (fontes, tokens de cor, micro-interações e respeito a
-  `prefers-reduced-motion`)
-- Sem JavaScript de aplicação (o único script é o próprio CDN do Tailwind)
+- Tailwind CSS, compilado de forma estática em `style.css` (sem CDN e sem build na
+  hora de abrir a página — o resultado já é um CSS comum)
+- CSS próprio somado ao Tailwind no mesmo `style.css` (fontes, tokens de cor,
+  micro-interações e respeito a `prefers-reduced-motion`)
+- Zero JavaScript — a página não carrega nem executa nenhum script
 
 ## Arquivos
 
