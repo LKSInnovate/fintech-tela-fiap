@@ -568,8 +568,6 @@ body {
   font-family: 'IBM Plex Mono', monospace;
 }
 
-/* Cartões: base compartilhada por todas as seções do dashboard */
-
 .card {
   background: #FFFFFF;
   border: 1px solid #DCE2DA;
@@ -580,8 +578,6 @@ body {
 .card:hover {
   box-shadow: 0 12px 28px -16px rgba(22, 32, 27, 0.18);
 }
-
-/* Marcadores de categoria/status */
 
 .dot {
   display: inline-block;
@@ -596,7 +592,13 @@ body {
   height: 11px;
 }
 
-/* Barra de progresso por categoria: cresce suavemente ao carregar a página */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  -moz-column-gap: 2rem;
+       column-gap: 2rem;
+  row-gap: 1.25rem;
+}
 
 .bar {
   display: block;
@@ -611,8 +613,6 @@ body {
   }
 }
 
-/* Linha de categoria: leve deslocamento no hover para indicar interatividade */
-
 .category-row {
   transition: background-color 180ms ease;
   border-radius: 10px;
@@ -622,8 +622,6 @@ body {
   background-color: #F6F8F5;
 }
 
-/* Esconde a barra de rolagem do menu horizontal no mobile sem esconder a função de rolar */
-
 .scrollbar-hide {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -632,8 +630,6 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-
-/* Entrada suave do conteúdo ao carregar a página */
 
 .reveal {
   animation: reveal-up 560ms ease-out both;
@@ -651,8 +647,6 @@ body {
     transform: translateY(0);
   }
 }
-
-/* Acessibilidade: usuários que pedem menos movimento não veem animações */
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
@@ -765,6 +759,10 @@ body {
   width: 100%;
 }
 
+.min-w-0 {
+  min-width: 0px;
+}
+
 .min-w-\[140px\] {
   min-width: 140px;
 }
@@ -783,10 +781,6 @@ body {
 
 .flex-col {
   flex-direction: column;
-}
-
-.flex-wrap {
-  flex-wrap: wrap;
 }
 
 .items-start {
@@ -1004,14 +998,6 @@ body {
 .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
-}
-
-.pb-6 {
-  padding-bottom: 1.5rem;
-}
-
-.pt-2 {
-  padding-top: 0.5rem;
 }
 
 .pt-3 {
@@ -1232,20 +1218,12 @@ body {
     justify-content: space-between;
   }
 
-  .sm\:gap-10 {
-    gap: 2.5rem;
-  }
-
   .sm\:p-7 {
     padding: 1.75rem;
   }
 
   .sm\:p-8 {
     padding: 2rem;
-  }
-
-  .sm\:text-left {
-    text-align: left;
   }
 
   .sm\:text-\[26px\] {
@@ -1326,6 +1304,18 @@ body {
 }
 
 @media (min-width: 1024px) {
+  .lg\:min-w-0 {
+    min-width: 0px;
+  }
+
+  .lg\:max-w-\[560px\] {
+    max-width: 560px;
+  }
+
+  .lg\:flex-1 {
+    flex: 1 1 0%;
+  }
+
   .lg\:grid-cols-\[1\.45fr_1fr\] {
     grid-template-columns: 1.45fr 1fr;
   }
